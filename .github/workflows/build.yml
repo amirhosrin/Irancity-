@@ -1,0 +1,25 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.7'
+          cache-provider: basic
+      - name: Unzip project
+        run: unzip -o IranCity-AndroidStudio.zip
+      - name: Add three.js for offline play
+        run: curl -fL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o IranCity/app/src/main/assets/three.min.js
+      - name: Build
+        run: gradle -p IranCity assembleDebug
+      - uses: actions/upload-artifact@v7
+        with:
+          name: IranCity-APK
+          path: IranCity/app/build/outputs/apk/debug/app-debug.apk
