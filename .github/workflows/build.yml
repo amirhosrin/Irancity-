@@ -5,6 +5,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - name: Unzip project
+        run: unzip -o IranCity-AndroidStudio.zip
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
@@ -13,8 +15,6 @@ jobs:
         with:
           gradle-version: '8.7'
           cache-provider: basic
-      - name: Unzip project
-        run: unzip -o IranCity-AndroidStudio.zip
       - name: Add three.js for offline play
         run: curl -fL https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js -o IranCity/app/src/main/assets/three.min.js
       - name: Build
